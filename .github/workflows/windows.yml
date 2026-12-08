@@ -24,6 +24,10 @@ jobs:
             shell: pwsh
             run: choco install git
 
+          - name: Install unzip (if not existed)
+            shell: pwsh
+            run: choco install unzip -y
+
           - name: Install Vulkan SDK
             uses: humbletim/setup-vulkan-sdk@v1.2.1
             with:
