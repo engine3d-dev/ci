@@ -12,14 +12,21 @@ permissions:
 jobs:
   linux:
     uses: ./.github/workflows/linux.yml
-    # with:
-    #   llvm-version: "21"
+    with:
+      package_name: "vulkan-cpp"
+      version: "6.2"
     secrets: inherit
 
   windows:
     uses: ./.github/workflows/windows.yml
+    with:
+      package_name: "vulkan-cpp"
+      version: "6.2"
     secrets: inherit
 
   mac:
     uses: ./.github/workflows/mac.yml
+    with:
+      package_name: "vulkan-cpp"
+      version: "6.2"
     secrets: inherit
