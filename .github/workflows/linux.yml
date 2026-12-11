@@ -38,7 +38,6 @@ jobs:
                   sudo apt-get update
                   sudo apt-get install libc++-dev libc++abi-dev
                   clang --version
-                  ld.lldd --version
 
             - name: Setup Python
               uses: actions/setup-python@v5
