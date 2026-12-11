@@ -25,8 +25,20 @@ jobs:
                   # For compatibility with LLVM Toolchain. TODO: Should consider updating this actions in the future.
                   sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.16 /usr/lib/x86_64-linux-gnu/libxml2.so.2
 
+                  # # Installing libicu70.icu
+                  # wget -q https://launchpad.net/ubuntu/+source/icu/70.1-2/+build/23145450/+files/libicu70_70.1-2_amd64.deb
+                  # sudo dpkg -i libicu70_70.1-2_amd64.deb
+                  # sudo ldconfig
+
             - name: Install LLVM's C++ STL
-              run: sudo apt-get install libc++-20-dev libc++abi-20-dev
+              run: |
+                  wget -q https://apt.llvm.org/llvm.sh
+                  chmod +x llvm.sh
+                  sudo ./llvm.sh
+                  sudo apt-get update
+                  sudo apt-get install libc++-dev libc++abi-dev
+                  clang --version
+                  ld.lldd --version
 
             - name: Setup Python
               uses: actions/setup-python@v5
