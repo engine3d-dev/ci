@@ -36,7 +36,7 @@ jobs:
                   chmod +x llvm.sh
                   sudo ./llvm.sh 23
                   sudo apt-get update
-                  sudo apt-get install libc++-dev libc++abi-dev
+                  sudo apt-get install -y libc++-23-dev libc++abi-23-dev
                   clang --version
 
             - name: Setup Python
