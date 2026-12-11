@@ -32,11 +32,11 @@ jobs:
 
             - name: Install LLVM's C++ STL
               run: |
-                  wget -q https://apt.llvm.org/llvm.sh
+                  wget -qO- https://apt.llvm.org/llvm.sh | sudo bash -s -- 23
                   chmod +x llvm.sh
                   sudo ./llvm.sh
                   sudo apt-get update
-                  sudo apt-get install libc++-dev libc++abi-dev
+                  sudo apt-get install -y clang-23 lld-23 libc++-23-dev libc++abi-23-dev
                   clang --version
 
             - name: Setup Python
