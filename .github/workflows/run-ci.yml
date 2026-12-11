@@ -1,0 +1,30 @@
+name: CI Test Runner
+
+on:
+  pull_request:
+  push:
+      branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: raven-actions/actionlint@v2
+
+  test-composite-actions:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local composite actions
+        id: tool_setup
+        uses: ./
+        with:
+          llvm-version: 23
+      - name: Verify Toolchain
+        run: |
+          clang++ --version
