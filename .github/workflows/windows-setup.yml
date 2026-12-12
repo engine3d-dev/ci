@@ -1,4 +1,4 @@
-name: Windows
+name: win32-prereqs
 
 on:
   workflow_call:
@@ -11,7 +11,7 @@ on:
         type: string
 
 jobs:
-  ubuntu:
+  win32-prereqs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

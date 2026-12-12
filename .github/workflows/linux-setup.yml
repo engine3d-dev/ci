@@ -1,4 +1,4 @@
-name: Linux
+name: Linux X86
 
 on:
   workflow_call:
@@ -11,7 +11,7 @@ on:
         type: string
   
 jobs:
-  ubuntu:
+  ubuntu-x86:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

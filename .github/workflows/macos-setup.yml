@@ -1,4 +1,4 @@
-name: MacOS Armv8 Prereqs
+name: armv8-prereqs
 
 on:
   workflow_call:
@@ -11,7 +11,7 @@ on:
         type: string
 
 jobs:
-  macos:
+  armv8-prereqs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
