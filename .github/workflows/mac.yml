@@ -20,6 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Installing conan
+        run: |
+          pipx install "conan>=2.18.2"
+          pipx upgrade conan
+
       - name: Setting up Conan configuration
         run: |
           conan config install https://github.com/engine3d-dev/conan-config.git
