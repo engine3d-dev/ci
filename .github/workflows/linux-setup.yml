@@ -26,9 +26,9 @@ jobs:
           sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.16 /usr/lib/x86_64-linux-gnu/libxml2.so.2
 
           # # Installing libicu70.icu
-          # wget -q https://launchpad.net/ubuntu/+source/icu/70.1-2/+build/23145450/+files/libicu70_70.1-2_amd64.deb
-          # sudo dpkg -i libicu70_70.1-2_amd64.deb
-          # sudo ldconfig
+          wget -q https://launchpad.net/ubuntu/+source/icu/70.1-2/+build/23145450/+files/libicu70_70.1-2_amd64.deb
+          sudo dpkg -i libicu70_70.1-2_amd64.deb
+          sudo ldconfig
     
       - name: Install LLVM C++ STL
         run: |
@@ -38,7 +38,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libc++-23-dev libc++abi-23-dev
           clang --version
-          sudo apt-get update && sudo apt-get install -y libicu70
       
       - name: Setup Python
         uses: actions/setup-python@v5
