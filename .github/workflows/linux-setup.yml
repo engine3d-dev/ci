@@ -1,0 +1,58 @@
+name: Linux
+
+on:
+  workflow_call:
+    inputs:
+      package_name:
+        description: 'Package Name'
+        type: string
+      version:
+        description: 'Package Version'
+        type: string
+  
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installing Linux Prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt install software-properties-common -y
+          sudo add-apt-repository ppa:deadsnakes/ppa
+          sudo apt-get install -y build-essential cmake ninja-build libxml2-dev
+          # For compatibility with LLVM Toolchain. TODO: Should consider updating this actions in the future.
+          sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.16 /usr/lib/x86_64-linux-gnu/libxml2.so.2
+
+          # # Installing libicu70.icu
+          # wget -q https://launchpad.net/ubuntu/+source/icu/70.1-2/+build/23145450/+files/libicu70_70.1-2_amd64.deb
+          # sudo dpkg -i libicu70_70.1-2_amd64.deb
+          # sudo ldconfig
+    
+      - name: Install LLVM C++ STL
+        run: |
+          wget -q https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 23
+          sudo apt-get update
+          sudo apt-get install -y libc++-23-dev libc++abi-23-dev
+          clang --version
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Installing Prerequisites for Linux
+        run: |
+            sudo apt-get update
+            sudo apt install software-properties-common -y
+            sudo add-apt-repository ppa:deadsnakes/ppa
+
+      - name: Install Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.2.1
+        with:
+          vulkan-query-version: 1.4.304.1
+          vulkan-components: Vulkan-Headers, Vulkan-Loader
+          vulkan-use-cache: true
