@@ -30,11 +30,6 @@ jobs:
           vulkan-components: Vulkan-Headers, Vulkan-Loader
           vulkan-use-cache: true
 
-      - name: Installing conan
-        run: |
-          pipx install "conan>=2.18.2"
-          pipx upgrade conan
-
       - name: Installing clang-tidy
         run: sudo ln -s $(brew --prefix llvm)/bin/clang-tidy /usr/local/bin/
 
