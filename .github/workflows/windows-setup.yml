@@ -23,7 +23,3 @@ jobs:
       - name: Installing Git
         shell: pwsh
         run: choco install git
-
-      - name: Install unzip (if not existed)
-        shell: pwsh
-        run: choco install unzip -y
