@@ -13,50 +13,31 @@ on:
 jobs:
   windows-prereqs:
     uses: ./.github/workflows/windows-setup.yml
-    
+
   x86_64:
-      runs-on: windows-latest
-      needs: windows-prereqs
-      steps:
-          - uses: actions/checkout@v4
-          
-          # - name: Installing Choco
-          #   shell: pwsh
-          #   run: Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+    runs-on: windows-latest
+    needs: windows-prereqs
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Pip installing conan
+        shell: pwsh
+        run: pip install conan
+      
+      - name: Setting up Conan configuration
+        shell: pwsh
+        run: |
+          conan config install https://github.com/engine3d-dev/conan-config.git
+          conan atlas setup
+      
+      - name: Creating Release build for ${{inputs.package_name}}/${{inputs.version}}
+        shell: pwsh
+        run: conan atlas create . -s build_type=Release
+      
+      - name: Creating Debug build for ${{inputs.package_name}}/${{inputs.version}}
+        shell: pwsh
+        run: conan atlas create . -s build_type=Debug
 
-          # - name: Installing Git
-          #   shell: pwsh
-          #   run: choco install git
-
-          # - name: Install unzip (if not existed)
-          #   shell: pwsh
-          #   run: choco install unzip -y
-
-          # - name: Install Vulkan SDK
-          #   uses: humbletim/setup-vulkan-sdk@v1.2.1
-          #   with:
-          #     vulkan-query-version: 1.4.304.1
-          #     vulkan-components: Vulkan-Headers, Vulkan-Loader
-          #     vulkan-use-cache: true
-          
-          - name: Pip installing conan
-            shell: pwsh
-            run: pip install conan
-          
-          - name: Setting up Conan configuration
-            shell: pwsh
-            run: |
-              conan config install https://github.com/engine3d-dev/conan-config.git
-              conan atlas setup
-          
-          - name: Creating Release build for ${{inputs.package_name}}/${{inputs.version}}
-            shell: pwsh
-            run: conan atlas create . -s build_type=Release
-          
-          - name: Creating Debug build for ${{inputs.package_name}}/${{inputs.version}}
-            shell: pwsh
-            run: conan atlas create . -s build_type=Debug
-
-          - name: Creating MinSizeRel build for ${{inputs.package_name}}/${{inputs.version}}
-            shell: pwsh
-            run: conan atlas create . -s build_type=MinSizeRel
+      - name: Creating MinSizeRel build for ${{inputs.package_name}}/${{inputs.version}}
+        shell: pwsh
+        run: conan atlas create . -s build_type=MinSizeRel
