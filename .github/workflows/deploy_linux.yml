@@ -18,24 +18,15 @@ on:
 
 
 jobs:
+  linux-prereqs:
+    uses: ./.github/workflows/linux-setup.yml
+
   x86_64:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    needs: linux-prereqs
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install LLVM's C++ Standard Library
-        run: sudo apt-get install libc++-20-dev libc++abi-20-dev
-
-      - name: Installing pipx
-        run: sudo apt install pipx
-
-      - name: Installing Prerequisites for Linux
-        run: |
-            sudo apt-get update
-            sudo apt install software-properties-common -y
-            sudo add-apt-repository ppa:deadsnakes/ppa
-
       - name: Install Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@v1.2.1
         with:

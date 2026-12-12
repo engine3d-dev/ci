@@ -18,17 +18,15 @@ on:
 
 
 jobs:
+  macos-prereqs:
+    uses: ./.github/workflows/macos-setup.yml
+
   armv8:
     if: github.event.pull_request.merged == true
     runs-on: macos-latest
+    needs: macos-prereqs
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Homebrew
-        run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-      - name: Install LLVM
-        run: brew install python pipx
 
       - name: Install Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@v1.2.1

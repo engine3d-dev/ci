@@ -18,18 +18,15 @@ on:
 
 
 jobs:
+  windows-prereqs:
+    uses: ./.github/workflows/windows-setup.yml
+
   x86_64:
     if: github.event.pull_request.merged == true
     runs-on: windows-latest
+    needs: windows-prereqs
     steps:
       - uses: actions/checkout@v4
-      - name: Installing Choco
-        shell: pwsh
-        run: Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-
-      - name: Install Git
-        shell: pwsh
-        run: choco install git
       
       - name: Install unzip (if not existed)
         shell: pwsh
