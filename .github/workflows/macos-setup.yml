@@ -11,11 +11,7 @@ on:
         type: string
 
 jobs:
-  macos-prereqs:
-    uses: ./.github/workflows/macos-setup.yml
-
-  ubuntu:
-    needs: macos-prereqs
+  macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
